@@ -1,5 +1,5 @@
 {
-  "name": "Aura Minimalist Studio",
+  "name": "salma faruz",
   "description": "A modern, minimalist e-commerce web application featuring a customer storefront, persistent shopping cart drawer, integrated checkout flow, and administrative inventory controls. Embedded with Gemini 3.5 Assistant chat, Gemini 3.1 Pro Deep Thinking business reporting audits, and Gemini 3.1 Flash Image generation.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

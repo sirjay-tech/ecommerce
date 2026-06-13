@@ -366,15 +366,20 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
               onClick={() => setIsAdminView(false)} 
               className="flex items-center gap-2 cursor-pointer group"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 border border-slate-705 shadow-md">
-                <span className="font-mono text-base font-bold text-white tracking-widest leading-none">A</span>
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl overflow-hidden border border-slate-700/60 dark:border-zinc-700 shadow-md">
+                <img 
+                  src="/src/components/image/Gemini_Generated_Image_p1p114p1p114p1p1.png" 
+                  alt="salma-faruz logo" 
+                  className="h-full w-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div>
                 <span className={`font-sans font-medium text-base tracking-tight transition group-hover:opacity-80 ${theme === "dark" ? "text-zinc-50" : "text-slate-900"}`}>
-                  Aura
+                  salma-faruz
                 </span>
                 <span className={`font-sans text-[9px] block font-bold uppercase tracking-wider -mt-0.5 ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`}>
-                  Minimalist Studio
+                  Exclusive Collection
                 </span>
               </div>
             </div>
@@ -522,7 +527,7 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
       <footer className={`border-t py-6 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900 bg-zinc-950 text-zinc-500" : "border-slate-200 bg-white text-slate-400"}`}>
         <div className="mx-auto w-full max-w-7xl px-4 flex flex-col sm:flex-row items-center justify-between gap-4 sm:px-6">
           <p className="font-sans text-[11px] font-medium">
-            &copy; 2026 Aura Minimalist Studio. Powered by Google AI Studio Gemini Server-Side Systems.
+            &copy; 2026 salma-faruz. All rights reserved.
           </p>
           <div className="flex items-center gap-3">
             {!isAuthorizedAdmin && (

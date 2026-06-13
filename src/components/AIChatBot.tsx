@@ -14,7 +14,7 @@ export default function AIChatBot({ products, onAddProductToCart }: AIChatBotPro
     {
       id: "bot-welcome",
       role: "model",
-      text: "Greetings. I am Aura, your structural design assistant. How can I guide your discovery of our minimalist collection today?",
+      text: "Greetings. I am your salma-faruz e-commerce assistant. How can I guide your discovery of our exclusive collection today?",
       createdAt: new Date().toISOString(),
     },
   ]);
@@ -112,7 +112,7 @@ export default function AIChatBot({ products, onAddProductToCart }: AIChatBotPro
         id="aura-chat-trigger"
         onClick={() => setIsOpen((prev) => !prev)}
         className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 border border-slate-700 text-white shadow-2xl hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer"
-        title="Chat with Aura E-commerce Assistant"
+        title="Chat with salma-faruz Assistant"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -158,7 +158,7 @@ export default function AIChatBot({ products, onAddProductToCart }: AIChatBotPro
                   <Sparkles className="h-4.5 w-4.5 text-indigo-400" />
                 </div>
                 <div>
-                  <h3 className="font-sans font-medium text-sm text-slate-100">Aura Assistant</h3>
+                  <h3 className="font-sans font-medium text-sm text-slate-100">salma-faruz Assistant</h3>
                   <div className="flex items-center gap-1">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="font-mono text-[10px] text-slate-400">Gemini Active</span>
@@ -245,7 +245,7 @@ export default function AIChatBot({ products, onAddProductToCart }: AIChatBotPro
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Ask Aura to find keyboard or items..."
+                  placeholder="Ask us to find accessories or items..."
                   className="flex-1 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400"
                 />
                 <button

@@ -251,31 +251,31 @@ export default function Storefront({
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8 pointer-events-auto">
       {/* Dynamic Storefront Premium Tab Switchers */}
-      <div className="mb-10 flex justify-center border-b border-slate-100/80">
+      <div className={`mb-10 flex justify-center border-b transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-slate-100/80"}`}>
         <div className="flex gap-8">
           <button
             onClick={() => setActiveTab("catalog")}
             className={`relative pb-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
               activeTab === "catalog"
-                ? "text-slate-900 border-b-2 border-slate-900"
-                : "text-slate-400 hover:text-slate-600"
+                ? theme === "dark" ? "text-zinc-100 border-b-2 border-zinc-100" : "text-slate-900 border-b-2 border-slate-900"
+                : theme === "dark" ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-600"
             }`}
           >
-            Explore Studio
+            Explore Store
           </button>
           
           <button
             onClick={() => setActiveTab("wishlist")}
             className={`relative pb-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
               activeTab === "wishlist"
-                ? "text-rose-600 border-b-2 border-rose-600"
-                : "text-slate-400 hover:text-slate-605"
+                ? "text-rose-500 border-b-2 border-rose-500"
+                : theme === "dark" ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-605"
             }`}
           >
             <Heart className={`h-3.5 w-3.5 ${wishlist.length > 0 ? "fill-rose-500 text-rose-500" : ""}`} />
             Wishlist
             {wishlist.length > 0 && (
-              <span className="rounded-full bg-rose-50 px-1.5 py-0.5 text-[9px] font-bold text-rose-600">
+              <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold ${theme === "dark" ? "bg-rose-950/40 text-rose-400 border border-rose-900/30" : "bg-rose-50 text-rose-600"}`}>
                 {wishlist.length}
               </span>
             )}
@@ -285,14 +285,14 @@ export default function Storefront({
             onClick={() => setActiveTab("orders")}
             className={`relative pb-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
               activeTab === "orders"
-                ? "text-indigo-600 border-b-2 border-indigo-600"
-                : "text-slate-400 hover:text-slate-650"
+                ? "text-indigo-500 border-b-2 border-indigo-500"
+                : theme === "dark" ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-650"
             }`}
           >
             <History className="h-3.5 w-3.5" />
             Order Tracker
             {currentUser && orders.filter(o => o.userId === currentUser.uid).length > 0 && (
-              <span className="rounded-full bg-indigo-50 px-1.5 py-0.5 text-[9px] font-bold text-indigo-650">
+              <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-bold ${theme === "dark" ? "bg-indigo-950/40 text-indigo-400 border border-indigo-900/30" : "bg-indigo-50 text-indigo-650"}`}>
                 {orders.filter(o => o.userId === currentUser.uid).length}
               </span>
             )}
@@ -313,27 +313,33 @@ export default function Storefront({
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               {/* Search Block */}
               <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className={`absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`} />
                 <input
                   type="text"
                   placeholder="Search catalog entries..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-full border border-white/40 bg-white/40 backdrop-blur-sm py-2.5 pl-11 pr-4 font-sans text-sm text-slate-800 outline-none shadow-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                  className={`w-full rounded-full border backdrop-blur-sm py-2.5 pl-11 pr-4 font-sans text-sm outline-none shadow-sm transition-all focus:ring-1 focus:ring-indigo-500 ${
+                    theme === "dark" 
+                      ? "border-zinc-800 bg-zinc-900/60 text-zinc-100 placeholder:text-zinc-600 focus:border-zinc-700" 
+                      : "border-white/40 bg-white/40 text-slate-800 placeholder:text-slate-400 focus:border-indigo-500"
+                  }`}
                 />
               </div>
 
               {/* Categories Pills Bar & Sorter */}
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 overflow-x-auto rounded-full bg-white/30 p-1 border border-white/60 backdrop-blur-sm shadow-sm">
+                <div className={`flex items-center gap-1 overflow-x-auto rounded-full p-1 border backdrop-blur-sm shadow-sm transition-colors ${
+                  theme === "dark" ? "bg-zinc-900/40 border-zinc-800" : "bg-white/30 border-white/60"
+                }`}>
                   {finalCategories.map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setSelectedCategory(cat)}
                       className={`rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer transition-all ${
                         selectedCategory === cat
-                          ? "bg-slate-900 text-white shadow-md border border-slate-900"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
+                          ? theme === "dark" ? "bg-zinc-100 text-zinc-950 shadow-md border border-zinc-100" : "bg-slate-900 text-white shadow-md border border-slate-900"
+                          : theme === "dark" ? "text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/40" : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
                       }`}
                     >
                       {cat}
@@ -341,17 +347,21 @@ export default function Storefront({
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 rounded-full border border-white/60 bg-white/40 backdrop-blur-sm px-3 py-1.5 shadow-sm">
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
+                <div className={`flex items-center gap-2 rounded-full border backdrop-blur-sm px-3 py-1.5 shadow-sm transition-colors ${
+                  theme === "dark" ? "border-zinc-805 bg-zinc-900/60" : "border-white/60 bg-white/40"
+                }`}>
+                  <SlidersHorizontal className={`h-3.5 w-3.5 ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`} />
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-transparent font-sans text-xs font-semibold text-slate-700 outline-none cursor-pointer"
+                    className={`bg-transparent font-sans text-xs font-semibold outline-none cursor-pointer ${
+                      theme === "dark" ? "text-zinc-300" : "text-slate-700"
+                    }`}
                   >
-                    <option value="default">Default Sort</option>
-                    <option value="price-asc">Price: Low to High</option>
-                    <option value="price-desc">Price: High to Low</option>
-                    <option value="popularity">Popularity Score</option>
+                    <option value="default" className={theme === "dark" ? "bg-zinc-900 text-zinc-100" : ""}>Default Sort</option>
+                    <option value="price-asc" className={theme === "dark" ? "bg-zinc-900 text-zinc-100" : ""}>Price: Low to High</option>
+                    <option value="price-desc" className={theme === "dark" ? "bg-zinc-900 text-zinc-100" : ""}>Price: High to Low</option>
+                    <option value="popularity" className={theme === "dark" ? "bg-zinc-900 text-zinc-100" : ""}>Popularity Score</option>
                   </select>
                 </div>
               </div>
@@ -359,9 +369,11 @@ export default function Storefront({
 
             {/* Product Catalog Grid Layout */}
             {sortedProducts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 py-16 text-center">
+              <div className={`flex flex-col items-center justify-center rounded-2xl border border-dashed py-16 text-center ${
+                theme === "dark" ? "border-zinc-800 text-zinc-500" : "border-slate-300 text-slate-700"
+              }`}>
                 <AlertCircle className="mb-4 h-10 w-10 text-slate-300" />
-                <h3 className="text-base font-semibold text-slate-700">No products match search criteria</h3>
+                <h3 className={`text-base font-semibold ${theme === "dark" ? "text-zinc-300" : "text-slate-700"}`}>No products match search criteria</h3>
                 <p className="max-w-xs text-xs text-slate-400 mt-1">Try resetting your filter categories or adjust search parameters.</p>
               </div>
             ) : (
@@ -378,10 +390,16 @@ export default function Storefront({
                       initial={{ opacity: 0, scale: 0.98 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.2 }}
-                      className="group relative flex flex-col overflow-hidden rounded-3xl border border-white/60 bg-white/45 backdrop-blur-md p-4 hover:shadow-[0_8px_32px_rgba(31,38,135,0.06)] hover:bg-white/65 transition-all duration-300 hover:-translate-y-1.5 shadow-sm"
+                      className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1.5 shadow-sm p-4 ${
+                        theme === "dark" 
+                          ? "border-zinc-900 bg-zinc-900/30 hover:bg-zinc-900/50 hover:shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
+                          : "border-white/60 bg-white/45 hover:bg-white/65 hover:shadow-[0_8px_32px_rgba(31,38,135,0.06)]"
+                      }`}
                     >
                       {/* Photo / Image container */}
-                      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white/30 border border-white/45 shadow-inner">
+                      <div className={`relative aspect-square w-full overflow-hidden rounded-2xl border shadow-inner ${
+                        theme === "dark" ? "bg-zinc-950/45 border-zinc-850" : "bg-white/30 border-white/45"
+                      }`}>
                         <img
                           src={p.imageUrl || "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=800"}
                           alt={p.name}
@@ -397,9 +415,11 @@ export default function Storefront({
                             e.preventDefault();
                             toggleWishlist(p.id);
                           }}
-                          className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/80 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-white/90 text-rose-500 hover:scale-110 active:scale-95 transition-all cursor-pointer"
+                          className={`absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.05)] border hover:scale-110 active:scale-95 transition-all cursor-pointer ${
+                            theme === "dark" ? "bg-zinc-900/90 border-zinc-800 text-rose-500" : "bg-white/80 border-white/90 text-rose-500"
+                          }`}
                         >
-                          <Heart className={`h-4.5 w-4.5 transition-all ${isLiked ? "fill-rose-500 text-rose-500 scale-110 animate-pulse" : "text-slate-400 hover:text-slate-600"}`} />
+                          <Heart className={`h-4.5 w-4.5 transition-all ${isLiked ? "fill-rose-500 text-rose-500 scale-110 animate-pulse" : theme === "dark" ? "text-zinc-500 hover:text-zinc-300" : "text-slate-400 hover:text-slate-600"}`} />
                         </button>
 
                         {/* Stock level tags overlay */}
@@ -413,7 +433,9 @@ export default function Storefront({
                           </div>
                         ) : null}
 
-                        <div className="absolute bottom-3 left-3 rounded-full bg-white/70 backdrop-blur-md border border-white/85 px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 font-mono">
+                        <div className={`absolute bottom-3 left-3 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold font-mono ${
+                          theme === "dark" ? "bg-zinc-900/90 border-zinc-800 text-zinc-350" : "bg-white/70 border-white/85 text-slate-600"
+                        }`}>
                           {p.category}
                         </div>
                       </div>
@@ -423,24 +445,26 @@ export default function Storefront({
                         <div className="flex items-start justify-between">
                           <h4
                             onClick={() => setSelectedProduct(p)}
-                            className="font-sans font-medium text-slate-900 group-hover:text-indigo-600 transition cursor-pointer text-sm truncate pr-2"
+                            className={`font-sans font-medium group-hover:text-indigo-500 transition cursor-pointer text-sm truncate pr-2 ${
+                              theme === "dark" ? "text-zinc-100" : "text-slate-900"
+                            }`}
                           >
                             {p.name}
                           </h4>
-                          <p className="font-mono text-sm font-semibold text-slate-800">${p.price.toFixed(2)}</p>
+                          <p className={`font-mono text-sm font-semibold ${theme === "dark" ? "text-zinc-300" : "text-slate-800"}`}>${p.price.toFixed(2)}</p>
                         </div>
-                        <p className="mt-1 line-clamp-2 text-xs text-slate-400 leading-relaxed font-sans">{p.description}</p>
+                        <p className={`mt-1 line-clamp-2 text-xs leading-relaxed font-sans ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>{p.description}</p>
                         
                         {/* Dynamic view counters and low stock notices */}
                         {isLowStock && (
-                          <p className="mt-2 text-[10px] text-red-550 font-bold font-mono text-red-500">
+                          <p className="mt-2 text-[10px] font-bold font-mono text-red-550">
                             🔥 Only {p.stock} left in stock - order soon!
                           </p>
                         )}
                         
                         {p.popularity && p.popularity > 1 && (
-                          <div className="mt-2 flex items-center gap-1 text-[10px] text-indigo-500 font-bold font-mono">
-                            <Sparkles className="h-3 w-3 text-indigo-500 animate-pulse" />
+                          <div className={`mt-2 flex items-center gap-1 text-[10px] font-bold font-mono ${theme === "dark" ? "text-indigo-400" : "text-indigo-500"}`}>
+                            <Sparkles className={`h-3 w-3 animate-pulse ${theme === "dark" ? "text-indigo-400" : "text-indigo-500"}`} />
                             <span>{p.popularity * 14} shoppers viewed this today</span>
                           </div>
                         )}
@@ -451,7 +475,11 @@ export default function Storefront({
                         <button
                           onClick={() => handleAddToCart(p, 1)}
                           disabled={isOutOfStock}
-                          className="w-full flex items-center justify-center gap-2 rounded-2xl border border-white/50 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all duration-300 text-slate-800 bg-white/60 backdrop-blur-sm hover:bg-slate-900 hover:text-white hover:shadow-md disabled:bg-slate-100/40 disabled:text-slate-400 disabled:border-slate-100/40 disabled:cursor-not-allowed"
+                          className={`w-full flex items-center justify-center gap-2 rounded-2xl border py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all duration-300 ${
+                            theme === "dark"
+                              ? "border-zinc-800 bg-zinc-900/90 text-zinc-100 hover:bg-zinc-100 hover:text-zinc-950 hover:border-zinc-100 shadow-md disabled:bg-zinc-900/40 disabled:text-zinc-600 disabled:border-zinc-900/45 disabled:cursor-not-allowed"
+                              : "border-white/50 bg-white/60 text-slate-800 backdrop-blur-sm hover:bg-slate-900 hover:text-white hover:shadow-md disabled:bg-slate-100/40 disabled:text-slate-400 disabled:border-slate-100/40 disabled:cursor-not-allowed"
+                          }`}
                         >
                           {isOutOfStock ? (
                             <>Out of Stock</>
@@ -481,21 +509,25 @@ export default function Storefront({
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <div className="border-b border-indigo-50 pb-4">
-              <h2 className="font-sans font-semibold text-lg text-slate-800">Saved Wishlist</h2>
+            <div className={`border-b pb-4 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-indigo-50"}`}>
+              <h2 className={`font-sans font-semibold text-lg ${theme === "dark" ? "text-zinc-100" : "text-slate-800"}`}>Saved Wishlist</h2>
               <p className="text-xs text-slate-400 mt-1">Interactive wishlist synced with your local session and cloud profile.</p>
             </div>
 
             {wishlistProducts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 py-20 text-center bg-white/30 backdrop-blur-sm">
-                <Heart className="mb-4 h-12 w-12 text-slate-300 stroke-1" />
-                <h3 className="text-sm font-semibold text-slate-700">Your wishlist is empty</h3>
+              <div className={`flex flex-col items-center justify-center rounded-3xl border border-dashed py-20 text-center transition-all ${
+                theme === "dark" ? "border-zinc-850 bg-zinc-900/10" : "border-slate-200 bg-white/30"
+              }`}>
+                <Heart className={`mb-4 h-12 w-12 stroke-1 ${theme === "dark" ? "text-zinc-700" : "text-slate-300"}`} />
+                <h3 className={`text-sm font-semibold ${theme === "dark" ? "text-zinc-300" : "text-slate-700"}`}>Your wishlist is empty</h3>
                 <p className="max-w-xs text-xs text-slate-400 mt-1">Click the heart button on any product card in the catalog to save it for later.</p>
                 <button
                   onClick={() => setActiveTab("catalog")}
-                  className="mt-6 rounded-full bg-slate-900 px-5 py-2 text-xs font-semibold text-white uppercase tracking-wider hover:bg-slate-850 cursor-pointer shadow-sm transition-all"
+                  className={`mt-6 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider cursor-pointer shadow-sm transition-all ${
+                    theme === "dark" ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200" : "bg-slate-900 text-white hover:bg-slate-850"
+                  }`}
                 >
-                  Explore Studio
+                  Explore Store
                 </button>
               </div>
             ) : (
@@ -572,37 +604,47 @@ export default function Storefront({
             transition={{ duration: 0.2 }}
             className="space-y-6"
           >
-            <div className="border-b border-indigo-50 pb-4">
-              <h2 className="font-sans font-semibold text-lg text-slate-800">Order Dispatch Ledger</h2>
+            <div className={`border-b pb-4 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-indigo-50"}`}>
+              <h2 className={`font-sans font-semibold text-lg ${theme === "dark" ? "text-zinc-100" : "text-slate-800"}`}>Order Dispatch Ledger</h2>
               <p className="text-xs text-slate-400 mt-1">Track pending transactions and dispatch timelines in real-time.</p>
             </div>
 
             {!currentUser ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/45 backdrop-blur-md p-16 text-center shadow-sm">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-indigo-500">
+              <div className={`flex flex-col items-center justify-center rounded-3xl border border-dashed p-16 text-center shadow-sm transition-all duration-550 ${
+                theme === "dark" ? "border-zinc-850 bg-zinc-900/15" : "border-slate-200 bg-white/45"
+              }`}>
+                <div className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full border transition-colors ${
+                  theme === "dark" ? "bg-zinc-900 border-zinc-800 text-indigo-400" : "bg-slate-50 border-slate-100 text-indigo-500"
+                }`}>
                   <User className="h-6 w-6" />
                 </div>
-                <h3 className="text-sm font-sans font-semibold text-slate-800">Secure Purchase Order Tracking</h3>
+                <h3 className={`text-sm font-sans font-semibold ${theme === "dark" ? "text-zinc-200" : "text-slate-800"}`}>Secure Purchase Order Tracking</h3>
                 <p className="max-w-xs text-xs text-slate-400 mt-2 font-sans leading-relaxed">
                   Please register or log in to access secure history features and view active shipments.
                 </p>
                 <button
                   onClick={() => setIsAuthModalOpen(true)}
-                  className="mt-6 rounded-xl bg-slate-900 px-6 py-2.5 text-xs font-semibold text-white uppercase tracking-wider hover:bg-slate-800 cursor-pointer shadow"
+                  className={`mt-6 rounded-xl px-6 py-2.5 text-xs font-semibold uppercase tracking-wider cursor-pointer shadow transition-all ${
+                    theme === "dark" ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200" : "bg-slate-900 text-white hover:bg-slate-800"
+                  }`}
                 >
                   Register Profile
                 </button>
               </div>
             ) : orders.filter(o => o.userId === currentUser.uid).length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/40 backdrop-blur-sm p-16 text-center">
-                <ShoppingBag className="mb-4 h-12 w-12 text-slate-300 stroke-1" />
-                <h3 className="text-sm font-semibold text-slate-750 text-slate-700">No shipments found</h3>
+              <div className={`flex flex-col items-center justify-center rounded-3xl border border-dashed p-16 text-center transition-all ${
+                theme === "dark" ? "border-zinc-850 bg-zinc-900/15" : "border-slate-200 bg-white/40"
+              }`}>
+                <ShoppingBag className={`mb-4 h-12 w-12 stroke-1 ${theme === "dark" ? "text-zinc-700" : "text-slate-300"}`} />
+                <h3 className={`text-sm font-semibold text-slate-750 ${theme === "dark" ? "text-zinc-300" : "text-slate-755 text-slate-700"}`}>No shipments found</h3>
                 <p className="max-w-xs text-xs text-slate-400 mt-1">You haven't generated any customer checkout invoices yet.</p>
                 <button
                   onClick={() => setActiveTab("catalog")}
-                  className="mt-6 rounded-full bg-slate-900 px-5 py-2 text-xs font-semibold text-white uppercase tracking-wider hover:bg-slate-850 cursor-pointer"
+                  className={`mt-6 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider cursor-pointer transition-all ${
+                    theme === "dark" ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200" : "bg-slate-900 text-white hover:bg-slate-850"
+                  }`}
                 >
-                  Explore Studio
+                  Explore Store
                 </button>
               </div>
             ) : (
@@ -747,10 +789,14 @@ export default function Storefront({
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white/85 backdrop-blur-xl border border-white/50 shadow-2xl md:grid md:grid-cols-2"
+              className={`relative w-full max-w-2xl overflow-hidden rounded-3xl border shadow-2xl md:grid md:grid-cols-2 transition-colors duration-500 ${
+                theme === "dark" ? "bg-zinc-950/90 border-zinc-900 text-zinc-100" : "bg-white/85 border-white/50 text-slate-850"
+              }`}
             >
               {/* Image Column */}
-              <div className="relative aspect-square md:aspect-auto bg-slate-50 md:h-full border-r border-slate-100">
+              <div className={`relative aspect-square md:aspect-auto md:h-full border-r transition-colors duration-500 ${
+                theme === "dark" ? "bg-zinc-900 border-zinc-900" : "bg-slate-50 border-slate-100"
+              }`}>
                 <img
                   src={selectedProduct.imageUrl}
                   alt={selectedProduct.name}
@@ -759,7 +805,9 @@ export default function Storefront({
                 />
                 <button
                   onClick={() => setSelectedProduct(null)}
-                  className="absolute top-4 left-4 rounded-full bg-white p-1.5 shadow-md hover:bg-slate-100 cursor-pointer text-slate-700 block md:hidden"
+                  className={`absolute top-4 left-4 rounded-full p-1.5 shadow-md cursor-pointer block md:hidden transition-colors ${
+                    theme === "dark" ? "bg-zinc-900 text-zinc-200 hover:bg-zinc-800" : "bg-white text-slate-700 hover:bg-slate-100"
+                  }`}
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -771,25 +819,27 @@ export default function Storefront({
                   <div className="hidden md:flex justify-end">
                     <button
                       onClick={() => setSelectedProduct(null)}
-                      className="rounded p-1 text-slate-440 hover:bg-slate-50 hover:text-slate-700 cursor-pointer"
+                      className={`rounded p-1 cursor-pointer transition-colors ${
+                        theme === "dark" ? "text-zinc-500 hover:bg-zinc-900 hover:text-zinc-200" : "text-slate-440 hover:bg-slate-50 hover:text-slate-700"
+                      }`}
                     >
                       <X className="h-5 w-5" />
                     </button>
                   </div>
 
-                  <span className="font-mono text-[10px] uppercase text-emerald-600 font-bold tracking-wider">
+                  <span className={`font-mono text-[10px] uppercase font-bold tracking-wider ${theme === "dark" ? "text-emerald-450 text-emerald-400" : "text-emerald-600"}`}>
                     {selectedProduct.category}
                   </span>
-                  <h3 className="font-sans font-medium text-lg text-slate-900 mt-1 leading-snug">{selectedProduct.name}</h3>
-                  <p className="font-mono text-base font-bold text-slate-800 mt-1">${selectedProduct.price.toFixed(2)}</p>
+                  <h3 className={`font-sans font-medium text-lg mt-1 leading-snug ${theme === "dark" ? "text-zinc-50" : "text-slate-900"}`}>{selectedProduct.name}</h3>
+                  <p className={`font-mono text-base font-bold mt-1 ${theme === "dark" ? "text-zinc-350" : "text-slate-800"}`}>${selectedProduct.price.toFixed(2)}</p>
 
-                  <div className="my-4 border-t border-slate-100 pt-3">
-                    <p className="text-xs text-slate-500 leading-relaxed font-sans">{selectedProduct.description}</p>
+                  <div className={`my-4 border-t pt-3 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-slate-100"}`}>
+                    <p className={`text-xs leading-relaxed font-sans ${theme === "dark" ? "text-zinc-400" : "text-slate-505 text-slate-500"}`}>{selectedProduct.description}</p>
                   </div>
 
                   {/* Size Selectors Mock */}
                   <div className="mb-3">
-                    <span className="text-[10px] uppercase tracking-wider text-slate-450 font-semibold font-sans">Select Size</span>
+                    <span className={`text-[10px] uppercase tracking-wider font-semibold font-sans ${theme === "dark" ? "text-zinc-550 text-zinc-500" : "text-slate-400"}`}>Select Size</span>
                     <div className="mt-1 flex gap-2">
                       {["Small", "Medium", "Large"].map((size) => (
                         <button
@@ -797,8 +847,8 @@ export default function Storefront({
                           onClick={() => setSelectedSize(size)}
                           className={`rounded border px-2.5 py-1 text-xs font-semibold cursor-pointer transition ${
                             selectedSize === size
-                              ? "bg-slate-900 text-white border-slate-900"
-                              : "bg-white text-slate-600 border-slate-200 hover:text-slate-900"
+                              ? theme === "dark" ? "bg-zinc-100 text-zinc-950 border-zinc-100" : "bg-slate-900 text-white border-slate-900"
+                              : theme === "dark" ? "bg-zinc-900 text-zinc-300 border-zinc-800 hover:text-zinc-105 hover:bg-zinc-850" : "bg-white text-slate-600 border-slate-200 hover:text-slate-900"
                           }`}
                         >
                           {size}
@@ -809,7 +859,7 @@ export default function Storefront({
 
                   {/* Color Selectors Mock */}
                   <div className="mb-4">
-                    <span className="text-[10px] uppercase tracking-wider text-slate-450 font-semibold font-sans">Select Outline Color</span>
+                    <span className={`text-[10px] uppercase tracking-wider font-semibold font-sans ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`}>Select Outline Color</span>
                     <div className="mt-1 flex gap-2">
                       {["Graphite", "Alpine White", "Obsidian"].map((color) => (
                         <button
@@ -817,8 +867,8 @@ export default function Storefront({
                           onClick={() => setSelectedColor(color)}
                           className={`rounded-full border px-2.5 py-1 text-[10px] font-semibold cursor-pointer transition ${
                             selectedColor === color
-                              ? "bg-slate-905 text-slate-900 border-slate-900 bg-slate-100"
-                              : "bg-white text-slate-500 border-slate-200 hover:text-slate-800"
+                              ? theme === "dark" ? "bg-zinc-200 text-zinc-950 border-zinc-200 font-bold" : "bg-slate-905 text-slate-900 border-slate-900 bg-slate-100"
+                              : theme === "dark" ? "bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-zinc-205" : "bg-white text-slate-505 text-slate-500 border-slate-205 border-slate-200 hover:text-slate-805 text-slate-800"
                           }`}
                         >
                           {color}
@@ -830,12 +880,12 @@ export default function Storefront({
 
                 {/* Confirm additions */}
                 <div>
-                  <div className="flex items-center justify-between py-2 border-t border-slate-100">
-                    <span className="text-xs text-slate-600">Stock Availability:</span>
+                  <div className={`flex items-center justify-between py-2 border-t transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-slate-100"}`}>
+                    <span className={`text-xs ${theme === "dark" ? "text-zinc-400" : "text-slate-600"}`}>Stock Availability:</span>
                     {selectedProduct.stock === 0 ? (
-                      <span className="text-xs font-bold font-mono text-red-600 uppercase">Unavailable</span>
+                      <span className="text-xs font-bold font-mono text-red-650 uppercase text-red-650 text-red-500">Unavailable</span>
                     ) : (
-                      <span className="text-xs font-mono text-slate-500">{selectedProduct.stock} items remaining</span>
+                      <span className={`text-xs font-mono ${theme === "dark" ? "text-zinc-500" : "text-slate-500"}`}>{selectedProduct.stock} items remaining</span>
                     )}
                   </div>
                   <button
@@ -844,7 +894,11 @@ export default function Storefront({
                       setSelectedProduct(null);
                     }}
                     disabled={selectedProduct.stock === 0}
-                    className="w-full rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white uppercase tracking-wider shadow hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer"
+                    className={`w-full rounded-xl py-2.5 text-xs font-semibold uppercase tracking-wider shadow cursor-pointer transition ${
+                      theme === "dark"
+                        ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200 disabled:bg-zinc-900 disabled:text-zinc-650 disabled:cursor-not-allowed"
+                        : "bg-slate-900 text-white hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed"
+                    }`}
                   >
                     {selectedProduct.stock === 0 ? "Out of Stock" : "Add to Shopping Bag"}
                   </button>
@@ -868,17 +922,23 @@ export default function Storefront({
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", damping: 25, stiffness: 220 }}
-                className="w-screen max-w-md bg-white/75 backdrop-blur-xl border-l border-white/50 shadow-2xl flex flex-col h-full overflow-hidden"
+                className={`w-screen max-w-md backdrop-blur-xl border-l shadow-2xl flex flex-col h-full overflow-hidden transition-colors duration-500 ${
+                  theme === "dark" ? "bg-zinc-950/95 border-zinc-900 text-zinc-100" : "bg-white/75 border-white/50 text-slate-850"
+                }`}
               >
                 {/* Header Container */}
-                <div className="flex items-center justify-between border-b border-slate-150 px-4 py-5 bg-slate-50">
+                <div className={`flex items-center justify-between border-b px-4 py-5 transition-colors duration-500 ${
+                  theme === "dark" ? "border-zinc-900 bg-zinc-900/40" : "border-slate-150 bg-slate-50"
+                }`}>
                   <div className="flex items-center gap-2">
-                    <ShoppingBag className="h-5 w-5 text-indigo-600" />
-                    <h2 className="font-sans font-medium text-slate-900">Your Shopping Bag</h2>
+                    <ShoppingBag className={`h-5 w-5 ${theme === "dark" ? "text-indigo-400" : "text-indigo-600"}`} />
+                    <h2 className={`font-sans font-medium ${theme === "dark" ? "text-zinc-100" : "text-slate-900"}`}>Your Shopping Bag</h2>
                   </div>
                   <button
                     onClick={() => setIsCartOpen(false)}
-                    className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 cursor-pointer"
+                    className={`rounded p-1 cursor-pointer transition-colors ${
+                      theme === "dark" ? "text-zinc-500 hover:bg-zinc-900 hover:text-zinc-200" : "text-slate-400 hover:bg-slate-205 hover:text-slate-705"
+                    }`}
                   >
                     <X className="h-5 w-5" />
                   </button>
@@ -888,51 +948,55 @@ export default function Storefront({
                 <div className="flex-1 overflow-y-auto px-4 py-6 space-y-6">
                   {cartItems.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-full text-center">
-                      <ShoppingBag className="h-10 w-10 text-slate-200 mb-2" />
-                      <p className="text-xs text-slate-400 font-sans">Your shopping cart is currently empty.</p>
+                      <ShoppingBag className={`h-10 w-10 mb-2 ${theme === "dark" ? "text-zinc-800" : "text-slate-200"}`} />
+                      <p className={`text-xs font-sans ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>Your shopping cart is currently empty.</p>
                       <button
                         onClick={() => setIsCartOpen(false)}
-                        className="mt-4 rounded-xl border border-slate-310 px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        className={`mt-4 rounded-xl border px-4 py-2 text-xs font-semibold cursor-pointer transition ${
+                          theme === "dark" ? "border-zinc-800 text-zinc-300 hover:bg-zinc-900" : "border-slate-300 px-4 py-2 text-slate-700 hover:bg-slate-50"
+                        }`}
                       >
                         Start Discovering
                       </button>
                     </div>
                   ) : (
                     cartItems.map((item) => (
-                      <div key={item.productId} className="flex gap-4 border-b border-slate-100 pb-4">
+                      <div key={item.productId} className={`flex gap-4 border-b pb-4 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900" : "border-slate-100"}`}>
                         <img
                           src={item.imageUrl}
                           alt={item.name}
-                          className="h-16 w-16 rounded-xl object-cover bg-slate-50 border border-slate-100"
+                          className={`h-16 w-16 rounded-xl object-cover transition-colors ${theme === "dark" ? "bg-zinc-900/60 border border-zinc-805" : "bg-slate-50 border border-slate-100"}`}
                         />
                         <div className="flex-1 flex flex-col justify-between">
-                          <div>
+                           <div>
                             <div className="flex items-start justify-between">
-                              <h5 className="font-sans font-medium text-xs text-slate-800 line-clamp-1">{item.name}</h5>
+                              <h5 className={`font-sans font-medium text-xs line-clamp-1 ${theme === "dark" ? "text-zinc-200" : "text-slate-800"}`}>{item.name}</h5>
                               <button
                                 onClick={() => removeCartItem(item.productId)}
-                                className="text-slate-350 hover:text-red-500 rounded p-0.5 cursor-pointer"
+                                className={`rounded p-0.5 cursor-pointer transition ${theme === "dark" ? "text-zinc-500 hover:text-red-400" : "text-slate-350 hover:text-red-500"}`}
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
-                            <span className="font-mono text-xs font-bold text-slate-700 mt-1 block">${(item.price * item.quantity).toFixed(2)}</span>
+                            <span className={`font-mono text-xs font-bold mt-1 block ${theme === "dark" ? "text-zinc-3500 text-zinc-300" : "text-slate-705 text-slate-700"}`}>${(item.price * item.quantity).toFixed(2)}</span>
                           </div>
 
                           {/* Control adjustments */}
                           <div className="flex items-center justify-between">
-                            <span className="font-sans text-[10px] text-slate-400">Qty ({item.quantity})</span>
-                            <div className="flex items-center gap-2 rounded-lg border border-slate-200 px-1.5 py-0.5 bg-slate-50">
+                            <span className={`font-sans text-[10px] ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>Qty ({item.quantity})</span>
+                            <div className={`flex items-center gap-2 rounded-lg border px-1.5 py-0.5 transition ${
+                              theme === "dark" ? "border-zinc-800 bg-zinc-900/60" : "border-slate-200 bg-slate-50"
+                            }`}>
                               <button
                                 onClick={() => handleUpdateQuantity(item.productId, -1)}
-                                className="rounded p-0.5 hover:bg-slate-200 text-slate-500 cursor-pointer"
+                                className={`rounded p-0.5 cursor-pointer transition ${theme === "dark" ? "hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200" : "hover:bg-slate-200 text-slate-500"}`}
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
-                              <span className="font-mono text-xs text-slate-700 w-4 text-center">{item.quantity}</span>
+                              <span className={`font-mono text-xs w-4 text-center ${theme === "dark" ? "text-zinc-300" : "text-slate-700"}`}>{item.quantity}</span>
                               <button
                                 onClick={() => handleUpdateQuantity(item.productId, 1)}
-                                className="rounded p-0.5 hover:bg-slate-200 text-slate-500 cursor-pointer"
+                                className={`rounded p-0.5 cursor-pointer transition ${theme === "dark" ? "hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200" : "hover:bg-slate-200 text-slate-500"}`}
                               >
                                 <Plus className="h-3 w-3" />
                               </button>
@@ -946,26 +1010,30 @@ export default function Storefront({
 
                 {/* Sub-totals fixed summary card */}
                 {cartItems.length > 0 && (
-                  <div className="border-t border-slate-150 p-4 bg-slate-50">
+                  <div className={`border-t p-4 transition-colors duration-500 ${theme === "dark" ? "border-zinc-900 bg-zinc-900/30" : "border-slate-200 bg-slate-50"}`}>
                     <div className="space-y-2">
-                      <div className="flex justify-between text-xs text-slate-600">
+                      <div className={`flex justify-between text-xs transition ${theme === "dark" ? "text-zinc-400" : "text-slate-600"}`}>
                         <span>Cart Subtotal</span>
                         <span className="font-mono">${subtotal.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between text-xs text-slate-600">
+                      <div className={`flex justify-between text-xs transition ${theme === "dark" ? "text-zinc-400" : "text-slate-600"}`}>
                         <span>Estimated Sales Tax (10%)</span>
                         <span className="font-mono">${estimatedTax.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between text-xs text-slate-600">
+                      <div className={`flex justify-between text-xs transition ${theme === "dark" ? "text-zinc-400" : "text-slate-600"}`}>
                         <span>Delivery & Shipping</span>
                         <span className="font-mono">{shippingCost === 0 ? "FREE" : `$${shippingCost.toFixed(2)}`}</span>
                       </div>
                       {shippingCost > 0 && (
-                        <p className="font-sans text-[10px] text-indigo-500 inline-block font-medium bg-indigo-50 px-2 py-0.5 rounded">
+                        <p className={`font-sans text-[10px] inline-block font-medium px-2 py-0.5 rounded border transition ${
+                          theme === "dark" ? "bg-indigo-950/20 text-indigo-400 border-indigo-900/30" : "bg-indigo-50 text-indigo-600 border-indigo-100"
+                        }`}>
                           Add ${(150 - subtotal).toFixed(2)} more for free shipping!
                         </p>
                       )}
-                      <div className="flex justify-between border-t border-slate-150 pt-3 text-sm font-semibold text-slate-900">
+                      <div className={`flex justify-between border-t pt-3 text-sm font-semibold transition duration-500 ${
+                        theme === "dark" ? "border-zinc-800 text-zinc-100" : "border-slate-200 text-slate-900"
+                      }`}>
                         <span>Estimated Total</span>
                         <span className="font-mono">${orderTotal.toFixed(2)}</span>
                       </div>
@@ -982,7 +1050,11 @@ export default function Storefront({
                           setCheckoutStep(1);
                         }
                       }}
-                      className="w-full mt-4 flex items-center justify-center gap-2 rounded-xl bg-slate-900 py-3 text-xs font-semibold text-white uppercase tracking-wider shadow hover:bg-slate-805 cursor-pointer"
+                      className={`w-full mt-4 flex items-center justify-center gap-2 rounded-xl py-3 text-xs font-semibold uppercase tracking-wider shadow cursor-pointer transition ${
+                        theme === "dark"
+                          ? "bg-zinc-100 text-zinc-950 hover:bg-zinc-200"
+                          : "bg-slate-900 text-white hover:bg-slate-800"
+                      }`}
                     >
                       Checkout Safely
                       <ChevronRight className="h-4 w-4" />
@@ -1287,10 +1359,10 @@ export default function Storefront({
                       </div>
                     </div>
 
-                    <div className={`flex items-center justify-between border-b border-dashed py-2.5 ${theme === "dark" ? "border-zinc-850" : "border-slate-200"}`}>
-                       <span className={`text-[10px] font-bold uppercase tracking-wider ${theme === "dark" ? "text-zinc-555" : "text-slate-400"}`}>Total Leone Amount</span>
+                    <div className={`flex items-center justify-between border-b border-dashed py-2.5 ${theme === "dark" ? "border-zinc-800" : "border-slate-200"}`}>
+                       <span className={`text-[10px] font-bold uppercase tracking-wider ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>Total Leone Amount</span>
                        <span className="font-mono text-base font-extrabold text-[#FF6600]">
-                         Le {Math.round(orderTotal * 22500).toLocaleString()} <span className={`text-[10.5px] font-medium font-sans ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`}>(${orderTotal.toFixed(2)} USD)</span>
+                         Le {Math.round(orderTotal * 22500).toLocaleString()} <span className={`text-[10.5px] font-medium font-sans ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>(${orderTotal.toFixed(2)} USD)</span>
                        </span>
                     </div>
 
@@ -1372,13 +1444,13 @@ export default function Storefront({
                           <span className="font-mono">${shippingCost.toFixed(2)}</span>
                         </div>
                         <div className={`flex justify-between text-sm font-semibold pt-2 border-t border-dashed ${
-                          theme === "dark" ? "border-zinc-805 text-zinc-100" : "border-slate-200 text-slate-800"
+                          theme === "dark" ? "border-zinc-800 text-zinc-100" : "border-slate-200 text-slate-800"
                         }`}>
                           <span>Equivalent Sierra Leone Price</span>
                           <span className="font-mono text-[#FF6600]">Le {Math.round(orderTotal * 22500).toLocaleString()}</span>
                         </div>
                         <div className={`flex justify-between text-[11px] font-medium pt-1 ${
-                          theme === "dark" ? "text-zinc-500" : "text-slate-450"
+                          theme === "dark" ? "text-zinc-400" : "text-slate-500"
                         }`}>
                           <span>Standard Valuation USD</span>
                           <span className="font-mono shadow-sm">${orderTotal.toFixed(2)}</span>
@@ -1399,16 +1471,16 @@ export default function Storefront({
                       Your Orange Money payment has been registered with pending validation. Our team will verify your transaction code immediately.
                     </p>
                     
-                    <div className={`mt-6 rounded-xl border px-4 py-2.5 ${theme === "dark" ? "border-zinc-805 bg-zinc-900" : "border-slate-200 bg-slate-50"}`}>
-                      <span className={`text-[10px] uppercase block font-mono ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`}>Your Local Order ID</span>
-                      <span className={`font-mono text-sm font-bold mt-0.5 inline-block ${theme === "dark" ? "text-zinc-100" : "text-slate-805"}`}>{placedOrderId}</span>
+                    <div className={`mt-6 rounded-xl border px-4 py-2.5 ${theme === "dark" ? "border-zinc-800 bg-zinc-900" : "border-slate-200 bg-slate-50"}`}>
+                      <span className={`text-[10px] uppercase block font-mono ${theme === "dark" ? "text-zinc-400" : "text-slate-500"}`}>Your Local Order ID</span>
+                      <span className={`font-mono text-sm font-bold mt-0.5 inline-block ${theme === "dark" ? "text-zinc-100" : "text-slate-800"}`}>{placedOrderId}</span>
                     </div>
 
                     {lastSupplierPayload && (
                       <div className={`mt-6 w-full text-left rounded-2xl p-4 border font-mono shadow-inner overflow-hidden ${
-                        theme === "dark" ? "bg-zinc-950 border-zinc-900" : "bg-slate-900 border-slate-850"
+                        theme === "dark" ? "bg-zinc-950 border-zinc-900" : "bg-slate-900 border-slate-800"
                       }`}>
-                        <div className="flex items-center justify-between border-b border-slate-805 pb-2 mb-2 text-slate-400">
+                        <div className="flex items-center justify-between border-b border-slate-700 pb-2 mb-2 text-slate-400">
                           <span className="text-[9px] uppercase font-bold tracking-wider">📦 Prepared Supplier Order Payload (Automated)</span>
                           <span className="text-[8px] bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded-full font-bold font-mono">Pending API</span>
                         </div>

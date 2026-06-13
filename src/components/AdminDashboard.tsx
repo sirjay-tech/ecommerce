@@ -523,7 +523,7 @@ export default function AdminDashboard({
               </thead>
               <tbody className={`divide-y ${theme === "dark" ? "divide-zinc-800 bg-zinc-950/25" : "divide-slate-150 bg-white"}`}>
                 {products.map((p) => {
-                  const isLowStock = p.stock <= 5;
+                  const isLowStock = p.stock > 0 && p.stock < 5;
                   const isOutOfStock = p.stock === 0;
 
                   return (
@@ -576,9 +576,21 @@ export default function AdminDashboard({
 
                           {/* Low stock badges */}
                           {isOutOfStock ? (
-                            <span className="mt-1 text-[8px] uppercase tracking-wider font-bold text-red-650">Out of Stock</span>
+                            <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider border shadow-sm ${
+                              theme === "dark" 
+                                ? "bg-red-500/15 text-red-400 border-red-500/25" 
+                                : "bg-red-50 text-red-650 border-red-100"
+                            }`}>
+                              Out of Stock
+                            </span>
                           ) : isLowStock ? (
-                            <span className="mt-1 text-[8px] uppercase tracking-wider font-bold text-amber-500">Low Stock Warning</span>
+                            <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider border shadow-sm ${
+                              theme === "dark" 
+                                ? "bg-amber-500/15 text-amber-400 border-amber-500/25" 
+                                : "bg-amber-50 text-amber-600 border-amber-200"
+                            }`}>
+                              Low Stock
+                            </span>
                           ) : null}
                         </div>
                       </td>
@@ -1214,12 +1226,12 @@ export default function AdminDashboard({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               className={`relative w-full max-w-2xl overflow-hidden rounded-3xl shadow-2xl flex flex-col max-h-[85vh] border ${
-                theme === "dark" ? "border-zinc-800 bg-zinc-900 text-zinc-150" : "border-slate-100 bg-white text-slate-800"
+                theme === "dark" ? "border-zinc-800 bg-zinc-900 text-zinc-200" : "border-slate-100 bg-white text-slate-800"
               }`}
             >
               {/* Header */}
               <div className={`p-5 flex items-center justify-between border-b ${
-                theme === "dark" ? "bg-zinc-950/60 border-zinc-805" : "bg-slate-50 border-slate-100"
+                theme === "dark" ? "bg-zinc-950/60 border-zinc-800" : "bg-slate-50 border-slate-100"
               }`}>
                 <div>
                   <h3 className={`font-sans font-bold text-sm ${theme === "dark" ? "text-zinc-100" : "text-slate-900"}`}>
@@ -1230,7 +1242,7 @@ export default function AdminDashboard({
                 <button
                   onClick={() => setSelectedCustomerId(null)}
                   className={`rounded-full p-2 border transition-colors ${
-                    theme === "dark" ? "border-zinc-700 hover:bg-zinc-805 text-zinc-400 hover:text-zinc-100" : "border-slate-150 hover:bg-slate-100 text-slate-400 hover:text-slate-750"
+                    theme === "dark" ? "border-zinc-700 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100" : "border-slate-200 hover:bg-slate-100 text-slate-400 hover:text-slate-700"
                   }`}
                 >
                   <X className="h-4 w-4" />

@@ -111,6 +111,39 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
     currentUser?.uid === "demo-admin-usr"
   );
 
+  // Real-Time URL Route Guard & Path Protection Integration
+  useEffect(() => {
+    const handleNavigationProtection = () => {
+      const currentPath = window.location.pathname;
+      
+      // 1. THE /ADMIN DUMMY ROUTE protection: redirect curious visitors instantly
+      if (currentPath === "/admin") {
+        window.history.replaceState({}, "", "/");
+        setIsAdminView(false);
+        return;
+      }
+      
+      // 2. THE SECRET ROUTE CLIENT-SIDE ROUTE GUARD for '/sj-portal-2026'
+      if (currentPath === "/sj-portal-2026") {
+        if (!isAuthorizedAdmin && !isAuthLoading) {
+          // If unauthorized role, instantly trigger a redirect to '/' before any admin UI can leak
+          window.history.replaceState({}, "", "/");
+          setIsAdminView(false);
+        } else if (isAuthorizedAdmin) {
+          setIsAdminView(true);
+        } else {
+          // Authenticating: trigger portal login automatically
+          setIsAdminLoginOpen(true);
+        }
+      }
+    };
+
+    handleNavigationProtection();
+    // Listen to history popstates dynamically for smooth navigation
+    window.addEventListener("popstate", handleNavigationProtection);
+    return () => window.removeEventListener("popstate", handleNavigationProtection);
+  }, [isAuthorizedAdmin, isAuthLoading]);
+
   // Monitor Real-Time Products (Public access)
   useEffect(() => {
     if (isFirebaseConfigured && db) {
@@ -364,28 +397,32 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
             {/* Title Block */}
             <div 
               onClick={() => setIsAdminView(false)} 
-              className="flex items-center gap-2 cursor-pointer group"
+              className="flex items-center gap-2.5 cursor-pointer group"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl overflow-hidden border border-slate-700/60 dark:border-zinc-700 shadow-md">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl overflow-hidden border border-slate-700/65 dark:border-zinc-800 shadow-md">
                 <img 
-                  src="/src/components/image/Gemini_Generated_Image_p1p114p1p114p1p1.png" 
+                  src="/src/components/Gemini_Generated_Image_vwe9a7vwe9a7vwe9.png" 
                   alt="salma-faruz logo" 
                   className="h-full w-full object-cover"
                   referrerPolicy="no-referrer"
+                  loading="eager"
+                  decoding="async"
+                  width="56"
+                  height="56"
                 />
               </div>
               <div>
-                <span className={`font-sans font-medium text-base tracking-tight transition group-hover:opacity-80 ${theme === "dark" ? "text-zinc-50" : "text-slate-900"}`}>
+                <span className={`font-sans font-semibold text-base tracking-tight transition group-hover:opacity-85 ${theme === "dark" ? "text-zinc-100" : "text-slate-900"}`}>
                   salma-faruz
                 </span>
-                <span className={`font-sans text-[9px] block font-bold uppercase tracking-wider -mt-0.5 ${theme === "dark" ? "text-zinc-500" : "text-slate-400"}`}>
+                <span className={`font-sans text-[9px] block font-bold uppercase tracking-wider -mt-0.5 ${theme === "dark" ? "text-zinc-400" : "text-slate-450"}`}>
                   Exclusive Collection
                 </span>
               </div>
             </div>
 
             {/* Quick module selection */}
-            <nav className={`hidden md:flex items-center gap-1 backdrop-blur-sm p-1 rounded-xl border shadow-sm transition-colors ${theme === "dark" ? "bg-zinc-900/40 border-zinc-805" : "bg-white/30 border-white/50"}`}>
+            <nav className={`hidden md:flex items-center gap-1 backdrop-blur-sm p-1 rounded-xl border shadow-sm transition-colors ${theme === "dark" ? "bg-zinc-900/40 border-zinc-800" : "bg-white/30 border-white/50"}`}>
               <button
                 onClick={() => setIsAdminView(false)}
                 className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
@@ -404,10 +441,10 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
                     isAdminView 
                       ? theme === "dark" ? "bg-zinc-800 text-zinc-100 border border-zinc-700 shadow-sm" : "bg-slate-900/10 text-slate-800 border border-white/40 shadow-sm"
-                      : "text-indigo-650 hover:bg-white/40"
+                      : theme === "dark" ? "text-indigo-400 hover:bg-zinc-800/40 hover:text-indigo-300" : "text-indigo-650 hover:bg-white/40"
                   }`}
                 >
-                  <ShieldCheck className="h-4 w-4 text-indigo-600" />
+                  <ShieldCheck className="h-4 w-4 text-indigo-500" />
                   Admin Dashboard
                 </button>
               )}
@@ -553,20 +590,26 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-100 flex flex-col z-50"
+              className={`relative w-full max-w-sm rounded-3xl p-6 shadow-2xl border flex flex-col z-50 transition-colors duration-500 ${
+                theme === "dark" ? "bg-zinc-950 border-zinc-900 text-zinc-100" : "bg-white border-slate-100 text-slate-850"
+              }`}
             >
-              <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
-                <h4 className="font-sans font-semibold text-slate-800 text-sm">Staff Authentication Portal</h4>
+              <div className={`flex items-center justify-between mb-4 pb-2 border-b transition-colors ${
+                theme === "dark" ? "border-zinc-900" : "border-slate-100"
+              }`}>
+                <h4 className={`font-sans font-semibold text-sm ${theme === "dark" ? "text-zinc-100" : "text-slate-800"}`}>Staff Authentication Portal</h4>
                 <button
                   onClick={() => setIsAdminLoginOpen(false)}
-                  className="rounded p-1 text-slate-400 hover:bg-slate-50 hover:text-slate-700 cursor-pointer"
+                  className={`rounded p-1 cursor-pointer transition-colors ${
+                    theme === "dark" ? "text-zinc-500 hover:bg-zinc-900 hover:text-zinc-200" : "text-slate-400 hover:bg-slate-50 hover:text-slate-700"
+                  }`}
                 >
                   <LogIn className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="space-y-4">
-                <p className="text-xs text-slate-500 leading-relaxed font-sans">
+                <p className={`text-xs leading-relaxed font-sans ${theme === "dark" ? "text-zinc-400" : "text-slate-500"}`}>
                   Authorized store staff and administrators can access the ledger controls using the secure key.
                 </p>
 
@@ -576,19 +619,25 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
                       setIsAdminLoginOpen(false);
                       await handleLogin();
                     }}
-                    className="w-full rounded-xl bg-slate-900 py-2.5 text-xs text-center font-semibold text-white uppercase tracking-wider hover:bg-slate-800 cursor-pointer"
+                    className={`w-full rounded-xl py-2.5 text-xs text-center font-semibold uppercase tracking-wider cursor-pointer shadow transition-all ${
+                      theme === "dark" ? "bg-zinc-100 hover:bg-zinc-200 text-zinc-950" : "bg-slate-900 text-white hover:bg-slate-800"
+                    }`}
                   >
                     Google Owner Sign In
                   </button>
                 ) : (
                   <div>
-                    <label className="text-[10px] uppercase text-slate-400 font-bold block mb-1">Enter Admin Password</label>
+                    <label className={`text-[10px] uppercase font-bold block mb-1 ${theme === "dark" ? "text-zinc-400" : "text-slate-400"}`}>Enter Admin Password</label>
                     <input
                       type="password"
                       placeholder="Enter 'admin' to test"
                       value={adminPasswordInput}
                       onChange={(e) => setAdminPasswordInput(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 mb-4 font-sans text-slate-800 bg-white"
+                      className={`w-full rounded-xl border px-3.5 py-2.5 text-xs outline-none mb-4 font-sans transition-all ${
+                        theme === "dark" 
+                          ? "border-zinc-800 bg-zinc-900 text-zinc-100 placeholder:text-zinc-500 focus:border-zinc-700 focus:ring-1 focus:ring-zinc-700" 
+                          : "border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:border-slate-800 focus:ring-1 focus:ring-slate-800"
+                      }`}
                       onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           if (adminPasswordInput === "admin") {
@@ -611,7 +660,9 @@ function AppInner({ currentUser, setCurrentUser, isAuthLoading, setIsAuthLoading
                           alert("Invalid Admin credentials.");
                         }
                       }}
-                      className="w-full rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white uppercase tracking-wider hover:bg-slate-800 cursor-pointer"
+                      className={`w-full rounded-xl py-2.5 text-xs font-semibold uppercase tracking-wider cursor-pointer transition-all ${
+                        theme === "dark" ? "bg-zinc-100 hover:bg-zinc-200 text-zinc-950" : "bg-slate-900 text-white hover:bg-slate-800"
+                      }`}
                     >
                       Verify & Access Admin
                     </button>
